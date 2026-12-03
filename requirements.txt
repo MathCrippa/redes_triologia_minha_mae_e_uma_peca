@@ -1,0 +1,7 @@
+# Dependências do notebook analise_redes.ipynb
+# Testado com: networkx 3.7, pandas 3.0, matplotlib 3.11, numpy 2.5 (Python 3.11+)
+networkx>=3.0
+pandas>=2.2
+matplotlib>=3.7
+numpy>=1.24
+jupyter

@@ -1,9 +1,11 @@
 # ===================================================================
 # BASE DE INTERACOES - FILME 3
-# Fonte de visualizacao: GloboPlay
+# Fonte de visualizacao: Globoplay
 #
 # FORMATO:
-# personagem1 personagem2 sinal ambiente filme tempo
+# tempo | descricao sobre o que acontece na cena
+# personagem1 personagem2 sinal ambiente filme
+# (o tempo HH:MM:SS da Globoplay fica no comentario '# HH:MM:SS | descricao' antes do registro)
 # - sinal: + | - | 0
 #
 # AMBIENTES USADOS: Feira, Praia_Calcadao, Apartamento_F2, Elevador,

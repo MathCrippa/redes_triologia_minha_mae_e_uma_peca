@@ -34,6 +34,12 @@ conferido na obra pela minutagem.
     da narrativa, registrar a decisão como comentário (#) no
     dicionário.
 2.7 Conferir a grafia dos nomes nos créditos oficiais.
+2.8 Decisões de identidade já tomadas:
+    a) o Porteiro do filme 3 NÃO é o Wesley do filme 1 (IDs diferentes);
+    b) personagem em flashback (versão criança) mantém o mesmo ID do
+       adulto (Marcelina, Juliano);
+    c) grupo genérico de figurantes que agem juntos usa um único ID e
+       forma um só nó na rede (AmigasIdosas, Feirante).
 
 -------------------------------------------------------------------
 3. O QUE É UMA INTERAÇÃO
@@ -62,7 +68,8 @@ NÃO conta como interação:
     "todos contra todos". 
 3.2 Interações unilaterais (um lado percebe, o outro não; por
     exemplo, alguém fala mal de outra pessoa sem saber que ela está
-    ouvindo) são um caso especial. (-) para se um dos casos falar na maldade
+    ouvindo) são um caso especial: quando um deles fala mal do outro, o
+    registro recebe sinal "-". Exemplo na base: filme 1, 00:08:56.
 
 -------------------------------------------------------------------
 4. INÍCIO E FIM DE UMA INTERAÇÃO
@@ -75,7 +82,9 @@ Termina quando ocorrer uma destas condições:
  4. entra um terceiro personagem que redireciona a conversa e o par
     original deixa de se falar.
 
-O campo "tempo" guarda o início da CENA.
+Localização no tempo: cada cena é identificada por um comentário
+"# HH:MM:SS | descrição" (tempo na Globoplay). Os registros que vêm
+depois herdam esse tempo até o próximo comentário de tempo.
 
 -------------------------------------------------------------------
 5. CONVERSAS PROLONGADAS
@@ -130,3 +139,62 @@ ordem alfabética e a ordem NÃO TEM SIGNIFICADO (a direção nunca é
 inferida da ordem das colunas).
 Quando a descrição diz quem agiu (por exemplo, "Herminia joga balde
 de água em Marcelina"), isso fica apenas no comentário.
+
+-------------------------------------------------------------------
+9. FORMATO DOS ARQUIVOS
+-------------------------------------------------------------------
+9.1 Um arquivo de interações por filme (data/interacoes_filmeN.txt) e
+    um dicionário único (data/personagens.txt, no formato
+    ID;nome_canonico;papel;filmes;).
+9.2 Cada registro é uma linha com 5 campos separados por espaço:
+
+      personagem1 personagem2 sinal ambiente filme
+
+    - personagem1, personagem2: IDs do dicionário, em ordem alfabética
+      (a ordem não indica direção);
+    - sinal: + | - | 0;
+    - ambiente: sem espaços, usando _ (ex.: Apartamento_Zelia), igual a
+      um dos nomes da lista "AMBIENTES USADOS" do cabeçalho do arquivo;
+    - filme: F1, F2 ou F3.
+9.3 O tempo (HH:MM:SS na Globoplay) e a descrição breve do evento ficam
+    no comentário imediatamente antes do registro:
+      # HH:MM:SS | descrição
+9.4 Registro de grupo é desmembrado em pares, um por linha.
+9.5 Validação: python src/validar_base.py (IDs fora do dicionário,
+    sinais inválidos, número de campos, ambientes fora da lista, tempo
+    ausente ou fora de ordem).
+
+-------------------------------------------------------------------
+10. SINAL AMBÍGUO OU INCERTO
+-------------------------------------------------------------------
+10.1 O "0" não significa "não sei": significa que a interação foi
+     avaliada e não tem carga afetiva (seção 7).
+10.2 [DECIDIDO] Tratamento do sinal duvidoso. Mecanismo já disponível
+     no leitor da base: um comentário "# REVISAR: motivo" ou
+     "# AMBIGUO: motivo" imediatamente antes do registro marca esse
+     registro como ambíguo, e o notebook pode rodar as análises de
+     sinal com e sem eles (parâmetro
+     bExcluirAmbiguosNasAnalisesDeSinal). Hoje nenhum registro
+     está marcado; as análises usam todos os registros. Se uma revisão
+     futura marcar registros, rodar também com o parâmetro verdadeiro
+     (análise de sensibilidade).
+10.3 [DECIDIDO] Provocação afetuosa (comum em comédia): classificar pelo
+     EFEITO na relação mostrado na cena, não pela intenção aparente de
+     quem fala. Os registros já anotados não foram reclassificados.
+
+-------------------------------------------------------------------
+11. DECISÕES TOMADAS NA REVISÃO FINAL
+-------------------------------------------------------------------
+ [x] Tratamento do sinal ambíguo (10.2) e critério de provocação (10.3).
+ [x] BrasileiroBilingue (filme 3, 00:42:27) e PaiBrasileiro (00:41:31):
+     mantidos como IDs separados, pois nada nos registros confirma que
+     são a mesma pessoa. Se for confirmado que são, unir em um ID.
+ [x] Ambientes: na análise 8 do notebook, Praia vira Praia_Calcadao e
+     Casa_Casamento, Local_Casamento e Local_Festa viram Casamento
+     (dicionário dNormalizarAmbiente; os arquivos de dados não mudam).
+     Restaurante e Restaurante_Hollywood ficam separados (cidades
+     diferentes). Casa e Festa (flashback) são genéricos e ficam como
+     estão.
+ [x] Apartamento_F2 e Apartamento_Herminia: mantidos separados, pois os
+     registros não provam que é o mesmo apartamento. Se for, acrescentar
+     "Apartamento_F2": "Apartamento_Herminia" em dNormalizarAmbiente.

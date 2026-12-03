@@ -3,8 +3,9 @@
 # Fonte de visualizacao: Globoplay
 #
 # FORMATO:
-# tempo | descricao sobre oque acontece na Cena
-# personagem1 personagem2 sinal ambiente filme tempo
+# tempo | descricao sobre o que acontece na cena
+# personagem1 personagem2 sinal ambiente filme
+# (o tempo HH:MM:SS da Globoplay fica no comentario '# HH:MM:SS | descricao' antes do registro)
 # - sinal: + | - | 0
 #
 # AMBIENTES USADOS: Apartamento_Herminia, Apartamento_Zelia,
